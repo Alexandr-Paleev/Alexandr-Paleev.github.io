@@ -5,7 +5,12 @@ jQuery(document).ready(function($) {
     
     $('.level-bar-inner').css('width', '0');
     
-    $(window).on('load', function() {
+    /* jQuery 3 runs ready handlers after the page may have loaded */
+    var whenLoaded = document.readyState === 'complete' ?
+        function(fn) { fn(); } :
+        function(fn) { $(window).on('load', fn); };
+
+    whenLoaded(function() {
 
         $('.level-bar-inner').each(function() {
         
